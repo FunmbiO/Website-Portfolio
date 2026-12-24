@@ -65,52 +65,76 @@
   {
     "slug": "edgeline-exports",
     "name": "Edgeline Exports",
-    "role": "Developer",
-    "kind": "Online-only vehicle dealership site",
-    "url": "https://edgeline-exports.vercel.app",
-    "urlLabel": "edgeline-exports.vercel.app",
-    "summary": "Site for an online-only dealership that buys, sells and sources performance and luxury cars across Canada and the US. You can browse inventory, ask for a specific car to be found, or offer yours for sale.",
+    "role": "Developer, paid client work",
+    "kind": "Client website and admin for a car business",
+    "url": "https://www.edgelineexports.com",
+    "urlLabel": "edgelineexports.com",
+    "summary": "The website for Edgeline Exports, a business that buys, wholesales and exports cars across Canada and the US. It's a paying client's live site, on its own domain. Visitors browse the inventory, sell their car or ask for one to be found. Behind it there's a dashboard where the owner runs everything.",
     "stack": [
       "Next.js",
-      "React",
+      "TypeScript",
       "Tailwind CSS",
+      "Supabase",
+      "Claude",
+      "Resend",
       "Vercel"
     ],
     "highlights": [
-      "Three customer paths, each with its own page and form: buy from inventory, have a car sourced, or sell to the dealership.",
-      "The whole site switches between English and French and between light and dark themes.",
-      "Search and sharing are covered: structured data for the business, a generated share image, a sitemap, and a robots file that keeps the admin and API routes out of search.",
-      "A separate admin login for the owner, loading states, and a friendly 404 for sold or missing listings."
+      "Every form goes through one pipeline. The inquiry is saved first, then the business and the customer get emailed, so an email hiccup never loses a lead.",
+      "Adding a car is quick. Type the name and an AI assistant fills in the specs, marks what still needs checking, and can look the car up on the web for sources. It never touches price, mileage or history, and never publishes by itself.",
+      "The dashboard turns a listing into an Instagram post: a branded carousel with a cover, photos, specs and a caption, ready to download or share.",
+      "Prices and distances show both ways, Canadian first and then the US figure, using the Bank of Canada's daily rate.",
+      "The whole interface switches between English and French, and between light and dark.",
+      "Sellers can attach photos. They go to private storage, get checked by what's in the file, and the owner sees them through links that expire.",
+      "Sold cars keep their page, and a renamed listing redirects from its old address, so links and search results don't break."
     ],
     "skills": [
       {
-        "group": "Front-end development",
+        "group": "Client work",
         "items": [
-          "Next.js and React with a component-based layout",
-          "Tailwind CSS design system with custom brand tokens",
-          "Responsive layouts from phone to desktop"
+          "A live website for a paying client",
+          "A plain-English handover guide with accounts, costs and upkeep",
+          "Custom domains with redirects to one main address"
         ]
       },
       {
-        "group": "Internationalisation",
+        "group": "Full-stack development",
         "items": [
-          "English and French content with a language toggle"
+          "Next.js App Router and TypeScript",
+          "Supabase for the database, sign-in and photo storage",
+          "An admin dashboard for inventory, inquiries, testimonials and email"
         ]
       },
       {
-        "group": "User experience",
+        "group": "AI features",
         "items": [
-          "Light and dark themes",
-          "Clear paths for buying, sourcing and selling",
-          "Loading and not-found states"
+          "A listing assistant built on Claude",
+          "Showing which facts have a source and which need checking",
+          "A monthly budget that switches the AI off when it's reached"
+        ]
+      },
+      {
+        "group": "Security",
+        "items": [
+          "Admin access limited to listed emails",
+          "Sign-in alerts and one-time password reset links",
+          "Rate limits, spam traps and file checks on public forms"
         ]
       },
       {
         "group": "SEO",
         "items": [
-          "Organization structured data (JSON-LD)",
-          "Open Graph share image",
-          "Sitemap and robots rules"
+          "Structured data for the business and every car",
+          "Sitemap, share images and canonical addresses",
+          "Permanent redirects for renamed listings"
+        ]
+      },
+      {
+        "group": "Testing",
+        "items": [
+          "Browser tests at ten screen sizes, from small phones to desktop",
+          "An accessibility scan in light and dark",
+          "A stand-in database, so tests never touch the live one"
         ]
       }
     ]
