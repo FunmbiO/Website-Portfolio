@@ -140,6 +140,76 @@
     ]
   },
   {
+    "slug": "deal-desk",
+    "name": "Deal Desk",
+    "role": "Designer & developer, paid client work",
+    "kind": "Private filing app for a car dealer",
+    "url": "https://funmbi-deal-desk.vercel.app",
+    "urlLabel": "the demo",
+    "summary": "A digital filing cabinet I built for a car dealer. Every car gets one folder with its papers, its purchase, its sale and its costs. The app they use is private. This is a separate demo with its own name, made-up cars and no database behind it, so click around all you like.",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Playwright"
+    ],
+    "highlights": [
+      "It files the paperwork for you. Drop in a scan or take a photo, and it reads the VIN, the date and the kind of paper, then puts it in the right folder. If it isn't sure, it asks.",
+      "Every folder knows what's missing, so nobody finds out a title never arrived on the day of the sale.",
+      "Bills of sale and other documents are filled in from the folder with a live preview, signed on screen, then numbered and locked. A mistake gets voided, never quietly edited.",
+      "Purchases, sales and payments add up into a month sheet that downloads as a spreadsheet. Profit is there too, but only the owner can see it.",
+      "The rules live in the database, not just the screens. Who can see or change what is enforced on every table, so skipping the interface gets you nowhere.",
+      "People join by invitation, with roles and two-step sign-in. There's a backup every night.",
+      "The demo is the same app with its database swapped for a file of made-up records. It has no keys and no login, and it can't save anything. A test opens every page and fails if the client's name shows up."
+    ],
+    "skills": [
+      {
+        "group": "Product design",
+        "items": [
+          "Folders and tabs that work like the filing cabinet people already know",
+          "Works the same on a phone and a computer",
+          "Light and dark themes, and it installs like an app"
+        ]
+      },
+      {
+        "group": "Full-stack development",
+        "items": [
+          "Next.js App Router, React and TypeScript",
+          "PDF documents drawn from live data",
+          "Text recognition on scans and photos",
+          "Spreadsheet exports"
+        ]
+      },
+      {
+        "group": "Database",
+        "items": [
+          "PostgreSQL with row-level security on every table",
+          "Money and numbering handled in database functions",
+          "Versioned files and a full activity history"
+        ]
+      },
+      {
+        "group": "Security and privacy",
+        "items": [
+          "Invitation-only accounts, roles and two-step sign-in",
+          "Owner-only figures",
+          "A demo that keeps the client's details out"
+        ]
+      },
+      {
+        "group": "Testing",
+        "items": [
+          "200 unit tests and more than 130 database tests",
+          "Over 100 browser tests on desktop and phone",
+          "A separate browser suite for the demo"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "nitrodrp",
     "name": "NitroDrp",
     "role": "Designer & developer",
