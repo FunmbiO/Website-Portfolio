@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { loadProjects } from '../scripts/build-pages.mjs';
@@ -20,7 +20,9 @@ test('every project has a card on the home page that links to its case study', (
 
 test('every external site framed on the home page is allowed by the security policy', () => {
   const origins = new Set();
-  for (const m of home.matchAll(/data-(?:src|href)="(https:\/\/[^"/]+)/g)) origins.add(m[1]);
+  for (const [tag] of home.matchAll(/<iframe[^>]*>/g)) {
+    for (const m of tag.matchAll(/data-(?:src|href)="(https:\/\/[^"/]+)/g)) origins.add(m[1]);
+  }
   assert.ok(origins.size >= 3, 'expected the live sites to be framed');
   for (const o of origins) assert.ok(frameSrc.includes(o), `${o} is framed on the home page but missing from frame-src`);
 });
@@ -45,6 +47,22 @@ test('the Opus demo is framed with the embed flag and a minimal sandbox, and lin
   assert.ok(frameSrc.includes('https://opus-lake.vercel.app'));
   assert.ok(!frameSrc.some((o) => o.includes('*')), 'frame-src must not use wildcards');
   assert.ok(home.includes('https://github.com/FunmbiO/Opus'));
+});
+
+test('Edgeline Exports refuses to be framed, so it is shown as screenshots that exist', () => {
+  assert.doesNotMatch(home, /<iframe[^>]*edgeline/i);
+  const shots = [...home.matchAll(/src="\/(assets\/shots\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(shots.length >= 3);
+  for (const s of shots) assert.ok(existsSync(path.join(ROOT, s)), `${s} is missing`);
+  assert.ok(home.includes('href="https://www.edgelineexports.com"'));
+});
+
+test('Deal Desk is only shown as its demo, and never says who the private app belongs to', () => {
+  const p = loadProjects().find((x) => x.slug === 'deal-desk');
+  assert.equal(p.url, 'https://funmbi-deal-desk.vercel.app');
+  assert.doesNotMatch(JSON.stringify(p), /edgeline/i);
+  assert.match(p.summary, /private/);
+  assert.match(p.summary, /made-up/);
 });
 
 test('every public page has a Resume button beside Email me, and the resume page exists', () => {
