@@ -73,7 +73,7 @@
           <div class="skill"><h3>Cloud and infrastructure</h3><ul><li>A Lightsail server running the app with Docker Compose and Caddy</li><li>S3 multipart uploads with presigned URLs</li><li>DynamoDB with TTL expiry</li><li>Amazon SES for email, with DKIM</li><li>Terraform for the AWS resources, with remote state in S3</li></ul></div>
           <div class="skill"><h3>Front-end development</h3><ul><li>React and TypeScript with Vite</li><li>A chunked uploader with retries and resume</li><li>An installable phone app (PWA)</li><li>A browser-only demo mode that replaces the whole backend</li></ul></div>
           <div class="skill"><h3>Security</h3><ul><li>PBKDF2 password hashing</li><li>Per-share owner keys stored only as hashes</li><li>Rate limits that forged headers can&#39;t dodge</li><li>A least-privilege AWS identity</li></ul></div>
-          <div class="skill"><h3>Testing</h3><ul><li>138 API tests and 45 web tests</li><li>A browser test of the demo, Terraform and script tests</li><li>An end-to-end smoke test against the live site</li></ul></div>
+          <div class="skill"><h3>Testing</h3><ul><li>213 API tests and 97 web tests</li><li>A browser test of the demo, Terraform and script tests</li><li>An end-to-end smoke test against the live site</li></ul></div>
           <div class="skill"><h3>Delivery</h3><ul><li>CI for the API, web, demo, scripts and Terraform</li><li>Reproducible, pinned builds</li><li>The demo deployed as a static site</li></ul></div>
         </div>
       </section>
@@ -88,6 +88,8 @@
           <li>Links can be emailed through Amazon SES. The sender gets the replies, the password is never in the email, and each link has a cap on how many it can send.</li>
           <li>Sign in with Face ID or a fingerprint (passkeys) and see the same links on your phone and laptop. It also installs on a phone as a home-screen app.</li>
           <li>“Download all” streams a .zip on the fly in flat memory, checked with a 4.8 GB archive.</li>
+          <li>Photos and videos open in a gallery with swipe and full screen, and phones can save them straight to Photos.</li>
+          <li>My phone gets a notification when a link is downloaded, runs out or is about to expire.</li>
         </ul>
       </section>
 

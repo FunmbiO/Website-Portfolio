@@ -234,7 +234,9 @@
       "It runs on a small always-on Lightsail server behind Caddy with automatic HTTPS. Terraform builds the AWS side, with its state in its own versioned S3 bucket.",
       "Links can be emailed through Amazon SES. The sender gets the replies, the password is never in the email, and each link has a cap on how many it can send.",
       "Sign in with Face ID or a fingerprint (passkeys) and see the same links on your phone and laptop. It also installs on a phone as a home-screen app.",
-      "“Download all” streams a .zip on the fly in flat memory, checked with a 4.8 GB archive."
+      "“Download all” streams a .zip on the fly in flat memory, checked with a 4.8 GB archive.",
+      "Photos and videos open in a gallery with swipe and full screen, and phones can save them straight to Photos.",
+      "My phone gets a notification when a link is downloaded, runs out or is about to expire."
     ],
     "skills": [
       {
@@ -277,7 +279,7 @@
       {
         "group": "Testing",
         "items": [
-          "138 API tests and 45 web tests",
+          "213 API tests and 97 web tests",
           "A browser test of the demo, Terraform and script tests",
           "An end-to-end smoke test against the live site"
         ]
