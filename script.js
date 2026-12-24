@@ -27,7 +27,10 @@
   new ResizeObserver(fit).observe(vp);
   fit();
 
+  // a client's site that can't be framed is shown as screenshots instead
+  const isShot = (f) => f.classList.contains('vp-shot');
   const load = (f) => {
+    if (isShot(f)) return;
     if (!f.getAttribute('src') && f.dataset.src) f.setAttribute('src', f.dataset.src);
   };
   frames.forEach((f) => f.addEventListener('load', () => {
@@ -42,7 +45,7 @@
     tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.target === id)));
     frames.forEach((f) => {
       const on = f.dataset.site === id;
-      if (on) { load(f); urlEl.textContent = f.dataset.url; openEl.href = f.dataset.href; }
+      if (on) { load(f); urlEl.textContent = f.dataset.url; openEl.href = f.dataset.href; if (isShot(f)) loading.classList.add('done'); }
       f.classList.toggle('on', on);
     });
   };
@@ -56,7 +59,7 @@
   }));
 
   // work-card thumbnails: scale to card width, load when near the viewport
-  const thumbs = document.querySelectorAll('.thumb');
+  const thumbs = [...document.querySelectorAll('.thumb')].filter((t) => t.querySelector('iframe'));
   const sizeThumb = (t) => t.style.setProperty('--k', (t.clientWidth / 1280).toFixed(4));
   const thumbIO = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach((e) => {
