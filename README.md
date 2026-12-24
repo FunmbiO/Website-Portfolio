@@ -6,8 +6,8 @@ the certifications backend. Deployed on Vercel. No build step.
 
 ## What's on the page
 
-- **Live preview** — Jaded Media, Edgeline Exports, NitroDrp and the Opus demo loaded in a scaled frame, with a desktop and mobile toggle
-- **Work** — five cards (Jaded Media, Edgeline Exports, NitroDrp, Opus and this site), each with the skills it shows and a link to its case study
+- **Live preview** — Jaded Media and the Deal Desk, NitroDrp and Opus demos loaded in a scaled frame, plus screenshots of Edgeline Exports, with a desktop and mobile toggle
+- **Work** — six cards (Jaded Media, Edgeline Exports, Deal Desk, NitroDrp, Opus and this site), each with the skills it shows and a link to its case study
 - **Case studies** — `/work/<slug>`, generated from `data/projects.json`
 - **About, What I do, Toolkit** — short, factual sections
 - **Certifications** — a dedicated page plus a featured block on the home page, each entry linking to the official certificate
@@ -39,6 +39,12 @@ Open http://localhost:3000.
 The previews are iframes of the live sites. A site only appears if it allows
 this page in its `frame-ancestors` CSP directive. If a preview is blank, check
 that site's `Content-Security-Policy` and `X-Frame-Options` headers.
+
+Edgeline Exports is a client's business site and refuses to be framed, which is right for a site with a login.
+It is shown with the screenshots in `assets/shots/` instead. `/assets` is cached for a year, so give new
+screenshots new file names.
+
+Deal Desk is a client's private app. What's framed is a separate demo build with made-up records and no database.
 
 ## Design
 
