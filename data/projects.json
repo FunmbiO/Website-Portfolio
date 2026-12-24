@@ -298,11 +298,11 @@
     "slug": "opus",
     "name": "Opus",
     "role": "Designer & developer",
-    "kind": "Personal assistant for my inbox and subscriptions",
+    "kind": "Personal assistant for my inbox and money",
     "url": "https://opus-lake.vercel.app",
     "urlLabel": "opus-lake.vercel.app",
     "repo": "https://github.com/FunmbiO/Opus",
-    "summary": "Opus is a personal assistant I built for my own email and subscriptions. It sorts my inbox, flags what needs a reply, drafts the replies, keeps an eye on what I'm paying for and puts anything with consequences in an approval queue. It never sends, deletes or cancels anything by itself. The demo here is a separate public build with made-up sample data and no server behind it. The real assistant is private and runs behind Tailscale.",
+    "summary": "Opus is a personal assistant I built for my own email and money. It opens on what needs me and why. It sorts my inbox, drafts the replies, looks ahead at my bank balance, tracks subscriptions and checks my paystubs against my hours. Nothing gets sent until I press Send. The demo here is a separate public build with made-up sample data and no server behind it. The real assistant is private and runs behind Tailscale.",
     "stack": [
       "React + Vite",
       "Node + TypeScript",
@@ -311,9 +311,11 @@
       "Docker + Tailscale"
     ],
     "highlights": [
-      "It can't send, delete, trash, label or cancel anything. The model only gets the tools in one file, none of them do those things, and a check script (npm run safety) fails if that changes.",
+      "The model can't send, delete, trash or cancel anything. It only gets the tools in one file, none of them do those things, and a check script (npm run safety) fails if that changes.",
       "Anything with consequences waits in an approval queue. Approving only makes Opus write out the steps for me. It still never cancels or sends for me.",
-      "It drafts replies into Gmail Drafts and flags what needs an answer, so I read and send them myself.",
+      "It drafts the replies and flags what needs an answer. An email only goes out when I press Send on it, and I get 10 seconds to undo.",
+      "It looks ahead at my balance and tells me when a tight stretch is coming, what's free to spend and when a bigger purchase fits. That's plain code doing the math, not the model.",
+      "It counts my hours at work from my phone, works out what I should be paid, and tells me if the paystub or the deposit is off.",
       "It watches its own cost. Cheap triage runs on Haiku, drafts run on Sonnet, bulk senders are sorted by plain rules for free, and there's a per-run cap and a spending alert.",
       "The real one runs behind Tailscale with no port open to the internet, and the dashboard installs on an iPhone as a web app.",
       "The demo on this site is a static build with sample data. It makes no network calls, so nothing in it is my real email or money."

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opus — case study | FunmbiO</title>
-<meta name="description" content="Opus: Personal assistant for my inbox and subscriptions. Designer &amp; developer. Skills shown: Back-end development, AI and automation, Front-end development, Security and safety, Delivery.">
+<meta name="description" content="Opus: Personal assistant for my inbox and money. Designer &amp; developer. Skills shown: Back-end development, AI and automation, Front-end development, Security and safety, Delivery.">
 <link rel="canonical" href="https://olufunmbidev.vercel.app/work/opus">
 <meta property="og:title" content="Opus — case study | FunmbiO">
-<meta property="og:description" content="Opus is a personal assistant I built for my own email and subscriptions. It sorts my inbox, flags what needs a reply, drafts the replies, keeps an eye on what I&#39;m paying for and puts anything with consequences in an approval queue. It never sends, deletes or cancels anything by itself. The demo here is a separate public build with made-up sample data and no server behind it. The real assistant is private and runs behind Tailscale.">
+<meta property="og:description" content="Opus is a personal assistant I built for my own email and money. It opens on what needs me and why. It sorts my inbox, drafts the replies, looks ahead at my bank balance, tracks subscriptions and checks my paystubs against my hours. Nothing gets sent until I press Send. The demo here is a separate public build with made-up sample data and no server behind it. The real assistant is private and runs behind Tailscale.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://olufunmbidev.vercel.app/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,700;0,800;0,900;1,300;1,700;1,800;1,900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Opus","description":"Opus is a personal assistant I built for my own email and subscriptions. It sorts my inbox, flags what needs a reply, drafts the replies, keeps an eye on what I'm paying for and puts anything with consequences in an approval queue. It never sends, deletes or cancels anything by itself. The demo here is a separate public build with made-up sample data and no server behind it. The real assistant is private and runs behind Tailscale.","creator":{"@type":"Person","name":"FunmbiO","url":"https://olufunmbidev.vercel.app"},"url":"https://olufunmbidev.vercel.app/work/opus","keywords":"React + Vite, Node + TypeScript, Claude, SQLite, Docker + Tailscale"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Opus","description":"Opus is a personal assistant I built for my own email and money. It opens on what needs me and why. It sorts my inbox, drafts the replies, looks ahead at my bank balance, tracks subscriptions and checks my paystubs against my hours. Nothing gets sent until I press Send. The demo here is a separate public build with made-up sample data and no server behind it. The real assistant is private and runs behind Tailscale.","creator":{"@type":"Person","name":"FunmbiO","url":"https://olufunmbidev.vercel.app"},"url":"https://olufunmbidev.vercel.app/work/opus","keywords":"React + Vite, Node + TypeScript, Claude, SQLite, Docker + Tailscale"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,9 +46,9 @@
     <div class="wrap case-page">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a><span aria-hidden="true">/</span><span>Opus</span></nav>
       <div class="case-head">
-        <span class="tagchip">Personal assistant for my inbox and subscriptions</span>
+        <span class="tagchip">Personal assistant for my inbox and money</span>
         <h1>Opus</h1>
-        <p class="lede">Opus is a personal assistant I built for my own email and subscriptions. It sorts my inbox, flags what needs a reply, drafts the replies, keeps an eye on what I&#39;m paying for and puts anything with consequences in an approval queue. It never sends, deletes or cancels anything by itself. The demo here is a separate public build with made-up sample data and no server behind it. The real assistant is private and runs behind Tailscale.</p>
+        <p class="lede">Opus is a personal assistant I built for my own email and money. It opens on what needs me and why. It sorts my inbox, drafts the replies, looks ahead at my bank balance, tracks subscriptions and checks my paystubs against my hours. Nothing gets sent until I press Send. The demo here is a separate public build with made-up sample data and no server behind it. The real assistant is private and runs behind Tailscale.</p>
         <dl class="case-facts">
           <div><dt>My role</dt><dd>Designer &amp; developer</dd></div>
           <div><dt>Built with</dt><dd>React + Vite · Node + TypeScript · Claude · SQLite · Docker + Tailscale</dd></div>
@@ -74,9 +74,11 @@
       <section class="case-block" aria-labelledby="h-notes">
         <div class="sec-title"><h2 id="h-notes">What's <span class="out">in it</span></h2><i class="rule"></i></div>
         <ul class="notes">
-          <li>It can&#39;t send, delete, trash, label or cancel anything. The model only gets the tools in one file, none of them do those things, and a check script (npm run safety) fails if that changes.</li>
+          <li>The model can&#39;t send, delete, trash or cancel anything. It only gets the tools in one file, none of them do those things, and a check script (npm run safety) fails if that changes.</li>
           <li>Anything with consequences waits in an approval queue. Approving only makes Opus write out the steps for me. It still never cancels or sends for me.</li>
-          <li>It drafts replies into Gmail Drafts and flags what needs an answer, so I read and send them myself.</li>
+          <li>It drafts the replies and flags what needs an answer. An email only goes out when I press Send on it, and I get 10 seconds to undo.</li>
+          <li>It looks ahead at my balance and tells me when a tight stretch is coming, what&#39;s free to spend and when a bigger purchase fits. That&#39;s plain code doing the math, not the model.</li>
+          <li>It counts my hours at work from my phone, works out what I should be paid, and tells me if the paystub or the deposit is off.</li>
           <li>It watches its own cost. Cheap triage runs on Haiku, drafts run on Sonnet, bulk senders are sorted by plain rules for free, and there&#39;s a per-run cap and a spending alert.</li>
           <li>The real one runs behind Tailscale with no port open to the internet, and the dashboard installs on an iPhone as a web app.</li>
           <li>The demo on this site is a static build with sample data. It makes no network calls, so nothing in it is my real email or money.</li>
